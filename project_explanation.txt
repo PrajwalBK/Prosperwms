@@ -1,0 +1,87 @@
+GreaterWMS Project Explanation
+
+1. Project Overview
+-------------------
+GreaterWMS is a comprehensive, open-source Warehouse Management System (WMS). It is designed to manage the entire lifecycle of inventory within a warehouse, from incoming shipments (ASN) to outgoing deliveries (DN), including inventory tracking, cycle counting, and master data management for goods and customers.
+
+The system uses a separated frontend-backend architecture:
+- Backend: Python with Django and Django REST Framework (DRF)
+- Frontend: Single Page Application (SPA), likely built with Vue.js/Quasar (hosted in `templates/` and built to `dist/`)
+- Deployment: Dockerized environment support.
+
+2. Techniques & Technologies Used
+---------------------------------
+- **Backend Framework**: Django 4.1.2 is the core web framework.
+- **API Construction**: Django REST Framework (DRF) is used to build a comprehensive REST API.
+- **Documentation**: `drf-spectacular` generates OpenAPI schemas and Swagger/Redoc UI for API documentation.
+- **Asynchronous Processing**: Uses `daphne` (ASGI) and `twisted` for high-performance, asynchronous handling, suitable for real-time inventory updates.
+- **Database**: Default configuration uses SQLite (`db.sqlite3`), but it is designed to work with enterprise databases like PostgreSQL in production.
+- **Authentication**: Uses JSON Web Tokens (JWT) via `PyJWT` alongside Django's authentication system for secure API access.
+- **Cross-Origin Resource Sharing (CORS)**: `django-cors-headers` is configured to allow the frontend to communicate with the backend even if hosted separately.
+- **Data Analysis**: Pandas and NumPy are included, likely for generating reports, importing/exporting Excel files (`openpyxl`), and analyzing stock data.
+
+3. Workflow
+-----------
+The general workflow of the system follows standard logistics operations:
+
+1. **Setup (Master Data)**: Administrators configure the warehouse layout (Bins, Properties), Goods details (Brands, Specs), Suppliers, and Customers.
+2. **Inbound (ASN - Advanced Shipping Notice)**:
+   - A supplier sends goods.
+   - An ASN is created to log incoming stock.
+   - Goods are received and assigned to specific bins (Binset).
+3. **Inventory Management**:
+   - Stock is tracked in real-time.
+   - "Cycle Counts" are performed effectively to verify physical stock against system records.
+4. **Outbound (DN - Delivery Notice)**:
+   - Customers place orders.
+   - A DN is created.
+   - Staff "pick" items from their bins.
+   - Items are shipped, and stock is deducted.
+5. **API & Mobile**: Handheld scanners or external systems interact with the backend via the REST API to update status on the fly.
+
+4. File and Directory Explanation
+---------------------------------
+
+**Core Configuration:**
+- `manage.py`: A command-line utility for administrative tasks (running the server, database migrations).
+- `greaterwms/`: The project configuration folder.
+  - `settings.py`: Contains global settings (installed apps, database config, middleware, logging).
+  - `urls.py`: The main URL router that directs traffic to different apps.
+  - `asgi.py` / `wsgi.py`: Entry points for web servers (ASGI for async, WSGI for sync).
+
+**Functional Modules (Django Apps):**
+Each of these directories is a "Django App" representing a specific feature.
+
+- `asn/` (Advanced Shipping Notice): Handles logic for incoming shipments.
+- `dn/` (Delivery Notice): Handles logic for outgoing shipments/orders.
+- `stock/`: Manages current inventory levels and stock logic.
+- `binset/`, `binsize/`, `binproperty/`: Manages the physical layout of the warehouse (Bin locations, sizes, and types).
+- `goods/`: The core product catalog.
+  - Sub-modules like `goodsunit/`, `goodsclass/`, `goodscolor/`, `goodsbrand/`, `goodsshape/`, `goodsspecs/`, `goodsorigin/` handle specific attributes of products.
+- `warehouse/`: General warehouse configuration.
+- `company/`: Manages the company entity utilizing the WMS.
+- `supplier/`: Manages supplier data.
+- `customer/`: Manages customer data.
+- `driver/`: Manages driver information for logistics.
+- `capital/`: Likely handles financial aspects or asset tracking related to inventory.
+- `cyclecount/`: Logic for stock checking and inventory reconciliation.
+- `scanner/`: API endpoints or logic specifically handling handheld scanner inputs.
+- `payment/`: Handles billing or payment records.
+- `throttle/`: Custom request rate limiting to prevent API abuse.
+- `uploadfile/`: Manages file uploads (e.g., importing data via Excel).
+
+**User Management:**
+- `staff/`: Internal staff management.
+- `userprofile/`, `userregister/`, `userlogin/`: Handles user signs-up, login, and profile management.
+- `utils/`: unique helper functions and utilities shared across apps (e.g., custom permissions, exception handlers).
+
+**Frontend & Static:**
+- `templates/`: Contains the source code for the frontend application (SPA).
+- `static/`, `static_new/`: Holds compiled assets (CSS, JS, Images) served by Django.
+- `media/`: Stores user-uploaded files.
+
+**Infrastructure:**
+- `docker-compose.yml`: Defines services (Frontend, Backend) to run the system in Docker containers easily.
+- `Dockerfile`: Instructions to build the backend container image.
+- `requirements.txt`: List of Python libraries required to run the backend.
+- `README.md`: Official documentation and quick start guide.

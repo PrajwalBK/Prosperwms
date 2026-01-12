@@ -1,0 +1,173 @@
+// app global css in Sass form
+
+// Page Transition Animation
+.fade-enter-active, .fade-leave-active
+  transition: opacity 0.3s ease
+
+.fade-enter, .fade-leave-to
+  opacity: 0
+
+// Keyframes for Icon Color Cycle
+@keyframes color-cycle
+  0%
+    color: #1976D2
+  25%
+    color: #9C27B0
+  50%
+    color: #E91E63
+  75%
+    color: #009688
+  100%
+    color: #1976D2
+
+// Modern Sidebar & Menu Items
+.q-drawer
+  background: #f8f9fa // Light modern background
+
+  .q-item
+    border-radius: 12px
+    margin: 4px 10px
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1)
+    color: #546e7a // Soft dark grey text
+
+    &:hover
+      background-color: rgba(25, 118, 210, 0.08)
+      transform: translateX(5px)
+      // Icon color cycle on hover
+      .q-icon
+        animation: color-cycle 3s infinite linear
+        transform: scale(1.15) rotate(5deg)
+        filter: drop-shadow(0 2px 4px rgba(25, 118, 210, 0.3))
+
+    .q-icon
+      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1)
+
+// Active Menu Link Styled
+.my-menu-link
+  color: white !important
+  background: linear-gradient(135deg, #1976D2 0%, #0D47A1 100%) !important
+  box-shadow: 0 4px 15px rgba(25, 118, 210, 0.4)
+  transform: translateX(0) !important // Reset hover transform for active
+
+  &:hover
+    background: linear-gradient(135deg, #1565C0 0%, #0A367E 100%) !important
+    transform: translateY(-2px) !important
+    box-shadow: 0 6px 20px rgba(25, 118, 210, 0.5)
+
+    .q-icon
+      animation: none // active link icon stays white
+      color: white !important
+
+  .q-icon
+    color: white !important
+
+// Scrollbar Styling
+::-webkit-scrollbar
+  width: 6px
+  height: 6px
+
+::-webkit-scrollbar-track
+  background: transparent
+
+::-webkit-scrollbar-thumb
+  background: #cfd8dc
+  border-radius: 10px
+  &:hover
+    background: #b0bec5
+
+.my-sticky-header-column-table
+  /* height or max-height is important */
+
+  /* specifying max-width so the example can
+    highlight the sticky column on any browser window */
+
+  td:last-child
+    /* bg color is important for td; just specify one */
+    background-color: $grey-1 !important
+  tr th
+    position: sticky
+    /* higher than z-index for td below */
+    z-index: 2
+    /* bg color is important; just specify one */
+    background: white
+  /* this will be the loading indicator */
+  thead tr:last-child th
+    /* height of all previous header rows */
+    top: 48px
+    /* highest z-index */
+    z-index: 3
+  thead tr:first-child th
+    top: 0
+    z-index: 1
+  tr:first-child th:first-child
+    /* highest z-index */
+    z-index: 3
+  td:first-child
+    z-index: 1
+  td:last-child, th:last-child
+    position: sticky
+    right: 0
+
+.my-sticky-header-table
+  /* height or max-height is important */
+
+  .q-table__top,
+  .q-table__bottom,
+  thead tr:first-child th
+    /* bg color is important for th; just specify one */
+    background-color: white
+  thead tr th
+    position: sticky
+    z-index: 1
+  thead tr:first-child th
+    top: 0
+  /* this is when the loading indicator appears */
+  &.q-table--loading thead tr:last-child th
+    /* height of all previous header rows */
+    top: 48px
+
+// Glassmorphism Header
+.main-headers
+  background: white
+  backdrop-filter: blur(10px)
+  -webkit-backdrop-filter: blur(10px)  // For Safari
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15) !important
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1)
+
+  // Header Button Interactive Effects
+  .q-btn
+    transition: all 0.3s ease
+
+    &:hover
+      transform: translateY(-2px)
+      background: rgba(255, 255, 255, 0.15)
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1)
+
+.main-page
+  background: #f1f5f9 // Clean neutral bg
+
+.main-table
+  width: 100%
+  margin: -10px 10px 0 10px
+
+.main-table1
+  width: 100%
+  margin: -30px 10px 0 10px
+
+.main-table2
+  width: 100%
+  margin: -50px 10px 0 10px
+
+.main-table3
+  width: 100%
+  margin: -30px 10px 0 10px
+
+.cordova-footer
+  margin-top: -15px
+
+.cordova-search
+  width: 130px
+
+.scan-background
+  background: #606c88!important
+  color: white!important
